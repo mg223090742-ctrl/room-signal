@@ -1,0 +1,20 @@
+{
+  "_설명": "교실 공기 신호등 - 경계값 모음. 5번(해결 방안) 규칙표와 그대로 대응됩니다.",
+  "occupied_threshold": 0.5,
+  "empty_threshold": 0.2,
+  "outdoor_grades": ["good", "normal", "bad", "vbad"],
+  "outdoor_grade_labels": { "good": "좋음", "normal": "보통", "bad": "나쁨", "vbad": "매우나쁨" },
+  "grade_hold_minutes": 60,
+  "signal_table": [
+    { "상황": 1, "교실": "사용 예상", "바깥등급": "좋음", "신호": "green", "이유": "창문을 열어 두세요" },
+    { "상황": 2, "교실": "사용 예상", "바깥등급": "보통 또는 안 고름", "신호": "yellow", "이유": "쉬는 시간에 10분 환기" },
+    { "상황": 3, "교실": "사용 예상", "바깥등급": "나쁨 또는 매우나쁨", "신호": "red", "이유": "창문 닫고 공기청정기" },
+    { "상황": 4, "교실": "빈 교실 예상", "바깥등급": "상관없음", "신호": "gray", "이유": "나가기 전 기기 끄기" },
+    { "상황": 5, "교실": "불확실 또는 자료 없음", "바깥등급": "상관없음", "신호": "1~3과 같음", "이유": "이유에 '불확실' 또는 '자료 없음' 표시" }
+  ],
+  "weekend_rule": "토·일요일은 신호 판단 없이 항상 '빈 교실 예상'으로 간주",
+  "model_file": "occupancy_model.json",
+  "model_features": ["d_temp_C", "d_humid_pct", "d_light", "hour_sin", "hour_cos"],
+  "lag_steps_for_delta": 12,
+  "model_version": "extratrees_50x8_v1"
+}

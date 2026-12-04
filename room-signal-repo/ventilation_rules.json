@@ -1,0 +1,56 @@
+{
+  "label_definition": {
+    "temp_threshold_C": 21.87,
+    "humid_threshold_pct": 42.8,
+    "rule": "ventilate = (temp_C >= temp_threshold_C) OR (humid_pct >= humid_threshold_pct)"
+  },
+  "chosen_model": "M1_decision_tree_depth3",
+  "features": [
+    "temp_C",
+    "humid_pct",
+    "press_hPa",
+    "dust_mv_rel",
+    "motion",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "tree_rules_text": "|--- humid_pct <= 42.75\n|   |--- temp_C <= 21.86\n|   |   |--- class: 0\n|   |--- temp_C >  21.86\n|   |   |--- hour_sin <= -0.92\n|   |   |   |--- class: 1\n|   |   |--- hour_sin >  -0.92\n|   |   |   |--- class: 1\n|--- humid_pct >  42.75\n|   |--- class: 1\n",
+  "feature_importance": {
+    "temp_C": 0.327,
+    "humid_pct": 0.673,
+    "press_hPa": 0.0,
+    "dust_mv_rel": 0.0,
+    "motion": 0.0,
+    "hour_sin": 0.0,
+    "hour_cos": 0.0
+  },
+  "validation": {
+    "method": "session split (run0=train, run1=test)",
+    "models": [
+      {
+        "id": "M0",
+        "name": "기준선",
+        "accuracy": 0.602,
+        "macro_f1": 0.376
+      },
+      {
+        "id": "M1",
+        "name": "의사결정트리(depth=3)",
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      {
+        "id": "M2",
+        "name": "로지스틱 회귀",
+        "accuracy": 0.797,
+        "macro_f1": 0.757
+      },
+      {
+        "id": "M3",
+        "name": "의사결정트리(depth=2)",
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    ]
+  }
+}
